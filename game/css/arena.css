@@ -1,0 +1,48 @@
+/* Cinder Clash — page frame. The canvas is the whole game; the page just
+   centers it on a dark backdrop. Fully offline, no external assets. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #120a10;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+#stage {
+  line-height: 0;
+}
+
+#arena {
+  display: block;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: auto;
+  max-height: 100vh;
+  background: #241631;
+}
+
+/* Screenshot mode: the canvas fills a 1280x720 window exactly, so nothing
+   (health bars, meter bars, controls footer) is cropped by page padding. */
+body.shot {
+  display: block;
+  min-height: 0;
+}
+
+body.shot #arena {
+  width: 1280px;
+  height: 720px;
+  max-height: none;
+}
+
+::selection {
+  background: #ffb03a;
+  color: #241631;
+}
